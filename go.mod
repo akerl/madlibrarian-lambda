@@ -3,7 +3,7 @@ module github.com/akerl/madlibrarian-lambda
 go 1.20
 
 require (
-	github.com/akerl/github-auth-lambda v0.2.0
+	github.com/akerl/github-auth-lambda v0.3.0
 	github.com/akerl/go-lambda v0.6.0
 	github.com/akerl/madlibrarian v0.1.0
 	github.com/slack-go/slack v0.12.3
@@ -31,6 +31,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/sts v1.19.0 // indirect
 	github.com/aws/smithy-go v1.13.5 // indirect
 	github.com/ghodss/yaml v1.0.0 // indirect
+	github.com/google/go-cmp v0.5.9 // indirect
 	github.com/gorilla/securecookie v1.1.1 // indirect
 	github.com/gorilla/websocket v1.4.2 // indirect
 	github.com/jmespath/go-jmespath v0.4.0 // indirect
