@@ -1,6 +1,8 @@
+// madlibrarian-lambda responds to HTTP quote lookups
 package main
 
 import (
+	"errors"
 	"fmt"
 	"strings"
 	"time"
@@ -12,7 +14,7 @@ import (
 	"github.com/akerl/go-lambda/mux/receivers/slack"
 	"github.com/akerl/go-lambda/s3"
 	"github.com/akerl/madlibrarian/utils"
-	slackApi "github.com/slack-go/slack"
+	slackapi "github.com/slack-go/slack"
 )
 
 type cachedStory struct {
@@ -36,12 +38,12 @@ func cacheStory(bucketName, storyName string) (*utils.Story, error) {
 
 		storyObj, err := s3.GetObject(bucketName, storyObject)
 		if err != nil {
-			return &utils.Story{}, fmt.Errorf("config not found")
+			return &utils.Story{}, errors.New("config not found")
 		}
 
 		story, err := utils.NewStoryFromText(storyObj)
 		if err != nil {
-			return &utils.Story{}, fmt.Errorf("failed to parse config")
+			return &utils.Story{}, errors.New("failed to parse config")
 		}
 		cache[bucketName][storyName] = &cachedStory{
 			Timestamp: time.Now().Unix(),
@@ -51,17 +53,18 @@ func cacheStory(bucketName, storyName string) (*utils.Story, error) {
 	return cache[bucketName][storyName].Story, nil
 }
 
-func parseStory(req events.Request) (string, string, error) {
+func parseStory(req events.Request) (bucket string, story string, err error) {
 	params := events.Params{Request: &req}
-	bucketName := params.Lookup("bucket")
-	storyName := params.Lookup("path")
+	bucket = params.Lookup("bucket")
+	story = params.Lookup("path")
 
-	if bucketName == "" || storyName == "" {
-		return "", "", fmt.Errorf("settings not provided")
+	if bucket == "" || story == "" {
+		return "", "", errors.New("settings not provided")
 	}
-	return bucketName, storyName, nil
+	return bucket, story, nil
 }
 
+//revive:disable-next-line:cognitive-complexity
 func aclCheck(aclName string, sess session.Session) bool {
 	acl, ok := config.ACLs[aclName]
 	if !ok {
@@ -115,7 +118,7 @@ func loadQuote(req events.Request) (string, error) {
 
 	quote, err := story.Generate()
 	if err != nil {
-		return "", fmt.Errorf("failed to generate quote")
+		return "", errors.New("failed to generate quote")
 	}
 
 	return quote, nil
@@ -129,19 +132,18 @@ func loadTextQuote(req events.Request) (events.Response, error) {
 	return events.Succeed(body)
 }
 
-func loadSlackQuote(req events.Request) (*slackApi.Msg, error) {
+func loadSlackQuote(req events.Request) (*slackapi.Msg, error) {
 	body, err := loadQuote(req)
 	if err != nil {
-		return &slackApi.Msg{}, err
+		return &slackapi.Msg{}, err
 	}
-	return &slackApi.Msg{
+	return &slackapi.Msg{
 		Text:         body,
 		ResponseType: "in_channel",
 	}, nil
 }
 
 func main() {
-	fmt.Printf("I am here\n")
 	var err error
 	config, err = loadConfig()
 	if err != nil {
