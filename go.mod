@@ -1,12 +1,12 @@
 module github.com/akerl/madlibrarian-lambda
 
-go 1.20
+go 1.26
 
 require (
 	github.com/akerl/github-auth-lambda v0.2.0
 	github.com/akerl/go-lambda v0.6.0
 	github.com/akerl/madlibrarian v0.1.0
-	github.com/slack-go/slack v0.12.3
+	github.com/slack-go/slack v0.36.0
 )
 
 require (
@@ -32,7 +32,7 @@ require (
 	github.com/aws/smithy-go v1.13.5 // indirect
 	github.com/ghodss/yaml v1.0.0 // indirect
 	github.com/gorilla/securecookie v1.1.1 // indirect
-	github.com/gorilla/websocket v1.4.2 // indirect
+	github.com/gorilla/websocket v1.5.3 // indirect
 	github.com/jmespath/go-jmespath v0.4.0 // indirect
 	golang.org/x/text v0.13.0 // indirect
 	gopkg.in/yaml.v2 v2.4.0 // indirect
