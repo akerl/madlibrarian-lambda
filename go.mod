@@ -4,7 +4,7 @@ go 1.20
 
 require (
 	github.com/akerl/github-auth-lambda v0.2.0
-	github.com/akerl/go-lambda v0.6.0
+	github.com/akerl/go-lambda v0.7.0
 	github.com/akerl/madlibrarian v0.1.0
 	github.com/slack-go/slack v0.12.3
 )
