@@ -3,7 +3,7 @@ module github.com/akerl/madlibrarian-lambda
 go 1.26.5
 
 require (
-	github.com/akerl/github-auth-lambda v0.3.0
+	github.com/akerl/github-auth-lambda v0.3.2
 	github.com/akerl/go-lambda v0.7.2
 	github.com/akerl/madlibrarian v0.1.0
 	github.com/slack-go/slack v0.36.0
